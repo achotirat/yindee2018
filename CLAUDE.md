@@ -32,6 +32,9 @@ There is no e-commerce: no cart, no checkout, no payments.
 
 ## Conventions
 
+- **Visual source of truth: the owner's Claude Design deliverable.** Implement the UI
+  to match it; don't invent a competing direction. Fall back to spec defaults only
+  where the design leaves gaps.
 - Mobile-first layouts; most visitors arrive on phones via LINE/Facebook
 - Product photos only via `next/image` — never a raw `<img>`
 - Font: Google Sans (self-hosted, OFL) via `next/font/local` — variable font in

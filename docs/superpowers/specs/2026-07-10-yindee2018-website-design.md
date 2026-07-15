@@ -80,14 +80,22 @@ number as site config constants.
 
 ## Visual design
 
-Product-photography-forward: generous whitespace, neutral palette with one accent
-color (pull from the logo if available). Typeface: **Google Sans** (owner's choice),
-self-hosted under the OFL — the variable font (wght 400–700, verified full Thai
-coverage) lives in `src/fonts/` with its license, loaded via `next/font/local`.
-During implementation, subset it to Thai+Latin and convert to woff2 (the raw TTF is
-4.7 MB — too heavy for mobile-first pages) and drop the unused `GRAD`/`opsz` axes. Mobile-first — most visitors arrive on phones
-from LINE/Facebook. Implementation will use the frontend-design skill for a
-non-templated look.
+**The owner designs the UI in Claude Design and delivers it as the visual source of
+truth; implementation follows that deliverable**, not an invented direction. Layout,
+palette, spacing, and component styling decisions belong to the Claude Design
+handoff. Where the deliverable leaves gaps, fall back to: product-photography-forward,
+generous whitespace, neutral palette with one accent color, mobile-first (most
+visitors arrive on phones from LINE/Facebook).
+
+Typeface (fixed regardless of design handoff): **Google Sans**, self-hosted under
+the OFL — the variable font (wght 400–700, verified full Thai coverage) lives in
+`src/fonts/` with its license, loaded via `next/font/local`. During implementation,
+subset it to Thai+Latin and convert to woff2 (the raw TTF is 4.7 MB — too heavy for
+mobile-first pages) and drop the unused `GRAD`/`opsz` axes.
+
+**Build sequencing:** structure, data layer, and inquiry flow are not blocked on the
+visual design — they proceed first with minimal styling; the Claude Design handoff
+is then applied as the UI layer.
 
 ## Performance & SEO
 
@@ -113,3 +121,5 @@ implementation:
 - Real category set and initial product data/photos
 - LINE ID, phone number, address, business hours
 - Logo / brand accent color (if none, pick a tasteful default during design)
+- **Visual design handoff from Claude Design (owner-provided)** — gates the final
+  UI styling pass, not the structural build
