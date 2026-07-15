@@ -34,7 +34,9 @@ There is no e-commerce: no cart, no checkout, no payments.
 
 - Mobile-first layouts; most visitors arrive on phones via LINE/Facebook
 - Product photos only via `next/image` — never a raw `<img>`
-- Thai webfont via `next/font` (IBM Plex Sans Thai)
+- Font: Google Sans (self-hosted, OFL) via `next/font/local` — variable font in
+  `src/fonts/`, weights 400–700, full Thai coverage. Subset to Thai+Latin woff2
+  during implementation; never load fonts from a third-party CDN
 - UI copy is Thai; code, comments, and commit messages are English
 - Secrets (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`) live in Vercel env vars / `.env.local`,
   never committed

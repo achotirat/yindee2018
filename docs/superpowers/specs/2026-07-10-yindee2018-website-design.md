@@ -81,8 +81,11 @@ number as site config constants.
 ## Visual design
 
 Product-photography-forward: generous whitespace, neutral palette with one accent
-color (pull from the logo if available), Thai webfont via `next/font`
-(IBM Plex Sans Thai). Mobile-first — most visitors arrive on phones
+color (pull from the logo if available). Typeface: **Google Sans** (owner's choice),
+self-hosted under the OFL — the variable font (wght 400–700, verified full Thai
+coverage) lives in `src/fonts/` with its license, loaded via `next/font/local`.
+During implementation, subset it to Thai+Latin and convert to woff2 (the raw TTF is
+4.7 MB — too heavy for mobile-first pages) and drop the unused `GRAD`/`opsz` axes. Mobile-first — most visitors arrive on phones
 from LINE/Facebook. Implementation will use the frontend-design skill for a
 non-templated look.
 
