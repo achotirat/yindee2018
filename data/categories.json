@@ -1,0 +1,5 @@
+[
+  { "slug": "round-bottles", "name": "ขวดกลม", "description": "ขวดแก้วทรงกลม สำหรับน้ำผลไม้ น้ำสมุนไพร และเครื่องดื่ม", "coverImage": "/products/round-clear-250/01.jpg" },
+  { "slug": "jars", "name": "โหล/กระปุก", "description": "โหลแก้วและกระปุกแก้ว สำหรับอาหาร น้ำพริก และของดอง", "coverImage": "/products/jar-clear-330/01.jpg" },
+  { "slug": "spray-pump", "name": "ขวดสเปรย์/ปั๊ม", "description": "ขวดแก้วสเปรย์และหัวปั๊ม สำหรับเครื่องสำอางและสมุนไพร", "coverImage": "/products/spray-clear-100/01.jpg" }
+]
