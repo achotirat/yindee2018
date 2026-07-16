@@ -2,15 +2,23 @@ import { site } from '@/lib/site';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-neutral-200 py-8 text-sm text-neutral-600">
-      <div className="mx-auto max-w-6xl space-y-1 px-4">
-        <p className="font-medium text-neutral-900">
-          {site.name} — {site.tagline}
-        </p>
-        <p>{site.address}</p>
-        <p>เปิดทำการ {site.hours}</p>
-        <p>
-          โทร <a href={site.phoneHref}>{site.phone}</a> · LINE {site.lineId}
+    <footer className="bg-footer">
+      <div className="flex flex-col gap-2 px-5 py-[26px] lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-12 lg:py-8">
+        <div>
+          <p className="text-[15px] font-bold text-white lg:text-base">
+            {site.nameTh}{' '}
+            <span className="text-xs font-medium text-white/60 lg:text-[12.5px]">
+              · {site.tagline}
+            </span>
+          </p>
+          <p className="mt-2 text-[12.5px] leading-[1.7] text-white/70 lg:text-[13px]">
+            {site.address}
+          </p>
+        </div>
+        <p className="text-[12.5px] leading-[1.7] text-white/70 lg:text-right lg:text-[13px]">
+          {site.hours}
+          <br />
+          โทร {site.phone} · LINE {site.lineId}
         </p>
       </div>
     </footer>

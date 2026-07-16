@@ -35,31 +35,59 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     brand: { '@type': 'Brand', name: site.name },
   };
   return (
-    <div className="space-y-8 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="text-sm text-neutral-500">
-        <Link href="/products">สินค้าทั้งหมด</Link>
-        {category && (
-          <>
-            {' / '}
-            <Link href={`/products?category=${category.slug}`}>{category.name}</Link>
-          </>
-        )}
-      </p>
-      <div className="grid gap-10 md:grid-cols-2">
-        <Gallery images={p.images.map((_, i) => productImage(p, i))} alt={p.name} />
-        <div className="space-y-6">
-          <h1 className="text-3xl font-bold">{p.name}</h1>
-          {p.description && <p className="text-neutral-600">{p.description}</p>}
-          <SpecTable product={p} />
-          <div className="space-y-3 rounded-xl bg-neutral-50 p-5">
-            <p className="font-medium">สนใจสินค้านี้? สอบถามราคาขายส่ง-ปลีกได้เลย</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href={`/contact?product=${encodeURIComponent(p.name)}`} className="rounded-lg bg-neutral-900 px-5 py-2.5 font-medium text-white">
+    <div className="bg-white px-5 py-5 lg:px-12 lg:py-11">
+      <div className="mx-auto max-w-6xl">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+        {/* Breadcrumb */}
+        <p className="mb-6 text-[12.5px] text-muted lg:mb-6 lg:text-[13.5px]">
+          <Link href="/products" className="font-semibold text-primary no-underline">
+            สินค้าทั้งหมด
+          </Link>
+          {category && (
+            <>
+              {' › '}
+              {category.name}
+            </>
+          )}
+        </p>
+
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-14">
+          {/* Gallery */}
+          <Gallery images={p.images.map((_, i) => productImage(p, i))} alt={p.name} />
+
+          {/* Info */}
+          <div className="flex flex-col gap-4 lg:gap-5">
+            <div>
+              <h1 className="text-2xl font-bold leading-[1.3] text-ink lg:text-[32px]">
+                {p.name}
+              </h1>
+              <p className="mt-1 text-[13px] text-muted lg:mt-[5px] lg:text-sm">
+                หมวดหมู่: {category?.name ?? p.category}
+              </p>
+            </div>
+
+            {p.description && (
+              <p className="text-sm leading-[1.7] text-ink-2 lg:text-[15px] lg:leading-[1.75]">
+                {p.description}
+              </p>
+            )}
+
+            <SpecTable product={p} />
+
+            {/* CTA card */}
+            <div className="flex flex-col gap-3 rounded-[14px] bg-surface-blue p-[20px_18px] lg:gap-3.5 lg:rounded-2xl lg:p-[24px_22px]">
+              <p className="text-[15.5px] font-bold leading-[1.45] text-ink lg:text-[17px]">
+                สนใจสินค้านี้? สอบถามราคาขายส่ง-ปลีกได้เลยครับ
+              </p>
+              <Link
+                href={`/contact?product=${encodeURIComponent(p.name)}`}
+                className="w-full rounded-[10px] bg-accent py-[14px] text-center text-[15px] font-bold text-accent-text no-underline hover:bg-accent-hover lg:rounded-[11px]"
+              >
                 สอบถามราคา
               </Link>
+              <ContactActions />
             </div>
-            <ContactActions />
           </div>
         </div>
       </div>
