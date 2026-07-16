@@ -10,11 +10,15 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="space-y-6 py-10">
-      <h1 className="text-3xl font-bold">สินค้าทั้งหมด</h1>
-      <Suspense>
-        <CatalogView products={getProducts()} categories={getCategories()} />
-      </Suspense>
+    <div className="bg-surface px-5 py-7 lg:px-12 lg:py-11">
+      <div className="mx-auto max-w-6xl">
+        <h1 className="mb-4 text-2xl font-bold text-ink lg:mb-[22px] lg:text-[30px]">
+          สินค้าทั้งหมด
+        </h1>
+        <Suspense>
+          <CatalogView products={getProducts()} categories={getCategories()} />
+        </Suspense>
+      </div>
     </div>
   );
 }

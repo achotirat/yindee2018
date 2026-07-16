@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { googleSans } from './fonts';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { MobileContactBar } from '@/components/MobileContactBar';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -14,10 +15,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th">
-      <body className={`${googleSans.className} antialiased`}>
+      <body className={`${googleSans.className} antialiased pb-16 lg:pb-0`}>
         <SiteHeader />
-        <main className="mx-auto max-w-6xl px-4">{children}</main>
+        <main>{children}</main>
         <SiteFooter />
+        <MobileContactBar />
       </body>
     </html>
   );
