@@ -5,7 +5,7 @@ import { CatalogView } from '@/components/CatalogView';
 
 export const metadata: Metadata = {
   title: 'สินค้าทั้งหมด',
-  description: 'ขวดแก้ว โหลแก้ว กระปุกแก้ว ขวดสเปรย์ ครบทุกขนาด ขายส่ง-ปลีก',
+  description: 'ขวดแก้วใส ขวดแก้วสีชา และขวดทรงพิเศษ ครบทุกขนาด ขายส่ง-ปลีก',
 };
 
 export default function ProductsPage() {

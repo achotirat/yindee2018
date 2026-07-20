@@ -40,13 +40,13 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="mt-4 h-[210px] overflow-hidden rounded-[14px] bg-surface-blue lg:mt-0 lg:h-[400px] lg:rounded-[18px]">
+          <div className="mt-4 h-[210px] overflow-hidden rounded-[14px] bg-white lg:mt-0 lg:h-[400px] lg:rounded-[18px]">
             <Image
               src="/products/round-clear-250/01.jpg"
               alt="รูปสินค้า hero"
               width={800}
               height={400}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
               priority
             />
           </div>
@@ -67,7 +67,7 @@ export default function HomePage() {
                 href={`/products?category=${c.slug}`}
                 className="flex items-center gap-3.5 rounded-xl border border-ink/10 p-3 no-underline"
               >
-                <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[10px] bg-surface-blue">
+                <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[10px] bg-white">
                   <Image src={c.coverImage} alt={c.name} width={76} height={76} className="h-full w-full object-cover" />
                 </div>
                 <div className="flex-1">
@@ -88,8 +88,8 @@ export default function HomePage() {
                 href={`/products?category=${c.slug}`}
                 className="group overflow-hidden rounded-2xl border border-ink/10 no-underline"
               >
-                <div className="h-[190px] bg-surface-blue">
-                  <Image src={c.coverImage} alt={c.name} width={400} height={190} className="h-full w-full object-cover" />
+                <div className="h-[190px] bg-white">
+                  <Image src={c.coverImage} alt={c.name} width={400} height={190} className="h-full w-full object-contain" />
                 </div>
                 <div className="p-5">
                   <p className="text-[17.5px] font-bold text-ink">{c.name}</p>
