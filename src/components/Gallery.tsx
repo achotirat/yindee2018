@@ -7,7 +7,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   const [active, setActive] = useState(0);
   return (
     <div className="flex flex-col gap-2.5 lg:gap-3">
-      <div className="aspect-square overflow-hidden rounded-[14px] bg-surface-blue lg:rounded-[18px]">
+      <div className="aspect-square overflow-hidden rounded-[14px] bg-white lg:rounded-[18px]">
         <Image
           src={images[active]}
           alt={alt}

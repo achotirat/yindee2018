@@ -1,8 +1,11 @@
-// Copies owner-supplied photos from Raw/<thai folder>/N.jpg into
-// public/products/<slug>/0N.jpg, replacing any placeholder images.
-// Also removes product image dirs that no longer have a data file.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+// Processes owner-supplied photos from Raw/<thai folder>/N.jpg into
+// public/products/<slug>/0N.jpg, replacing any previous images.
+// Each photo is trimmed, centered on a square white canvas, and given a
+// gentle exposure/saturation lift so the catalog looks consistent.
+// Also removes product data/image dirs that are not part of the Raw catalog.
+import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
+import sharp from 'sharp';
 
 const root = process.cwd();
 
@@ -24,6 +27,32 @@ const MAP = {
   'ขวดแก้วแม่โขง 750 ml': 'mekhong-750',
   'ขวดแก้วโบว์ลิ้ง 300 ml': 'bowling-300',
 };
+
+const SIZE = 1200; // output canvas, square
+const MARGIN = 70; // white breathing room around the trimmed subject
+
+async function processImage(src, dest) {
+  await sharp(src)
+    .rotate() // honor EXIF orientation
+    .trim({ background: '#ffffff', threshold: 20 })
+    // gentle exposure lift: pushes the dull gray studio bg to white without
+    // crushing the glass midtones (histogram normalise destroys these photos)
+    .modulate({ brightness: 1.08, saturation: 1.05 })
+    .resize(SIZE - MARGIN * 2, SIZE - MARGIN * 2, {
+      fit: 'contain',
+      background: '#ffffff',
+    })
+    .extend({
+      top: MARGIN,
+      bottom: MARGIN,
+      left: MARGIN,
+      right: MARGIN,
+      background: '#ffffff',
+    })
+    .sharpen({ sigma: 0.8 })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(dest);
+}
 
 // Remove placeholder product files that are not part of the Raw catalog
 const keep = new Set(Object.values(MAP));
@@ -48,14 +77,14 @@ for (const folder of readdirSync(rawDir)) {
   const jpgs = readdirSync(src).filter((f) => /^\d+\.jpg$/.test(f));
   for (const f of jpgs) {
     const n = f.replace('.jpg', '').padStart(2, '0');
-    cpSync(path.join(src, f), path.join(dest, `${n}.jpg`));
+    await processImage(path.join(src, f), path.join(dest, `${n}.jpg`));
   }
-  console.log(`${slug}: ${jpgs.length} images`);
+  console.log(`${slug}: ${jpgs.length} images processed`);
 }
 
 // Drop image dirs for products that no longer exist in data/products
 const dataSlugs = new Set(
-  readdirSync(path.join(root, 'data', 'products')).map((f) => f.replace(/\.json$/, '')),
+  readdirSync(dataProductsDir).map((f) => f.replace(/\.json$/, '')),
 );
 const productsDir = path.join(root, 'public', 'products');
 for (const dir of readdirSync(productsDir)) {
