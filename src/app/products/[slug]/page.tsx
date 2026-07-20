@@ -4,7 +4,9 @@ import { getProducts, getProduct, getCategories, productImage } from '@/lib/cata
 import { Gallery } from '@/components/Gallery';
 import { SpecTable } from '@/components/SpecTable';
 import { ContactActions } from '@/components/ContactActions';
+import { JsonLd } from '@/components/JsonLd';
 import { site } from '@/lib/site';
+import { og, productJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -15,10 +17,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug)!;
+  const description = p.description || `${p.name} ขายส่ง-ปลีก โดย ${site.name}`;
   return {
     title: p.name,
-    description: p.description || `${p.name} ขายส่ง-ปลีก โดย ${site.name}`,
-    openGraph: { images: [productImage(p)] },
+    description,
+    alternates: { canonical: `/products/${p.slug}` },
+    openGraph: og({
+      url: `/products/${p.slug}`,
+      title: p.name,
+      description,
+      images: [{ url: productImage(p), alt: p.name }],
+    }),
+    twitter: { card: 'summary_large_image' },
   };
 }
 
@@ -26,21 +36,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = getProduct(slug)!;
   const category = getCategories().find((c) => c.slug === p.category);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: p.name,
-    description: p.description,
-    image: `${site.url}${productImage(p)}`,
-    brand: { '@type': 'Brand', name: site.name },
-  };
   return (
     <div className="bg-white px-5 py-5 lg:px-12 lg:py-11">
       <div className="mx-auto max-w-6xl">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd
+          data={[
+            productJsonLd(p, category),
+            breadcrumbJsonLd([
+              { name: 'หน้าแรก', url: '/' },
+              { name: 'สินค้าทั้งหมด', url: '/products' },
+              ...(category ? [{ name: category.name, url: `/products?category=${category.slug}` }] : []),
+              { name: p.name },
+            ]),
+          ]}
+        />
 
         {/* Breadcrumb */}
-        <p className="mb-6 text-[12.5px] text-muted lg:mb-6 lg:text-[13.5px]">
+        <nav aria-label="breadcrumb" className="mb-6 text-[12.5px] text-muted lg:mb-6 lg:text-[13.5px]">
           <Link href="/products" className="font-semibold text-primary no-underline">
             สินค้าทั้งหมด
           </Link>
@@ -50,7 +62,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {category.name}
             </>
           )}
-        </p>
+        </nav>
 
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-14">
           {/* Gallery */}

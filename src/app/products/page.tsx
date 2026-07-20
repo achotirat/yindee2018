@@ -2,10 +2,13 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getProducts, getCategories } from '@/lib/catalog';
 import { CatalogView } from '@/components/CatalogView';
+import { og } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'สินค้าทั้งหมด',
   description: 'ขวดแก้วใส ขวดแก้วสีชา และขวดทรงพิเศษ ครบทุกขนาด ขายส่ง-ปลีก',
+  alternates: { canonical: '/products' },
+  openGraph: og({ url: '/products' }),
 };
 
 export default function ProductsPage() {

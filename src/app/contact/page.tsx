@@ -3,10 +3,13 @@ import type { Metadata } from 'next';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ContactActions } from '@/components/ContactActions';
 import { site } from '@/lib/site';
+import { og } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'ติดต่อเรา',
   description: `สอบถามราคาขวดแก้ว ขายส่ง-ปลีก ${site.name} ทางฟอร์ม LINE หรือโทรศัพท์`,
+  alternates: { canonical: '/contact' },
+  openGraph: og({ url: '/contact' }),
 };
 
 export default function ContactPage() {

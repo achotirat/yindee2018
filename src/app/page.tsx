@@ -1,9 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import { getFeaturedProducts, getCategories } from '@/lib/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { ContactActions } from '@/components/ContactActions';
 import { site } from '@/lib/site';
+import { og } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: og({ url: '/', images: ['/products/round-clear-250/01.jpg'] }),
+};
 
 export default function HomePage() {
   const featured = getFeaturedProducts();
@@ -43,7 +50,7 @@ export default function HomePage() {
           <div className="mt-4 h-[210px] overflow-hidden rounded-[14px] bg-white lg:mt-0 lg:h-[400px] lg:rounded-[18px]">
             <Image
               src="/products/round-clear-250/01.jpg"
-              alt="รูปสินค้า hero"
+              alt="ขวดแก้วใสทรงกลม สินค้าขายส่งจากยินดี2018"
               width={800}
               height={400}
               className="h-full w-full object-contain"
