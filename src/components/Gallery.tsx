@@ -18,13 +18,13 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
         />
       </div>
       {images.length > 1 && (
-        <div className="flex gap-2 lg:gap-3">
+        <div className="flex gap-2 overflow-x-auto pb-1 lg:gap-3">
           {images.map((src, i) => (
             <button
               key={src}
               onClick={() => setActive(i)}
               aria-label={`รูปที่ ${i + 1}`}
-              className={`overflow-hidden rounded-[9px] bg-surface-blue lg:rounded-[11px] ${
+              className={`shrink-0 overflow-hidden rounded-[9px] bg-surface-blue lg:rounded-[11px] ${
                 i === active
                   ? 'border-2 border-primary'
                   : 'border border-ink/12'

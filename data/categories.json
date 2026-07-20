@@ -1,5 +1,5 @@
 [
-  { "slug": "round-bottles", "name": "ขวดกลม", "description": "ขวดแก้วทรงกลม สำหรับน้ำผลไม้ น้ำสมุนไพร และเครื่องดื่ม", "coverImage": "/products/round-clear-250/01.jpg" },
-  { "slug": "jars", "name": "โหล/กระปุก", "description": "โหลแก้วและกระปุกแก้ว สำหรับอาหาร น้ำพริก และของดอง", "coverImage": "/products/jar-clear-330/01.jpg" },
-  { "slug": "spray-pump", "name": "ขวดสเปรย์/ปั๊ม", "description": "ขวดแก้วสเปรย์และหัวปั๊ม สำหรับเครื่องสำอางและสมุนไพร", "coverImage": "/products/spray-clear-100/01.jpg" }
+  { "slug": "clear-bottles", "name": "ขวดแก้วใส", "description": "ขวดแก้วใสทรงกลม หลายขนาด สำหรับน้ำผลไม้ น้ำสมุนไพร และเครื่องดื่ม", "coverImage": "/products/round-clear-250/01.jpg" },
+  { "slug": "amber-bottles", "name": "ขวดแก้วชา", "description": "ขวดแก้วสีชาช่วยกันแสง เหมาะสำหรับยาน้ำ สมุนไพร และผลิตภัณฑ์ที่ไวต่อแสง", "coverImage": "/products/round-amber-500/01.jpg" },
+  { "slug": "special-shape", "name": "ขวดทรงพิเศษ", "description": "ขวดแก้วทรงสูง ทรงแบน ทรงแม่โขง และทรงโบว์ลิ้ง สำหรับเครื่องดื่มและผลิตภัณฑ์พรีเมียม", "coverImage": "/products/mekhong-750/01.jpg" }
 ]
