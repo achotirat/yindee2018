@@ -11,7 +11,7 @@ describe('bottle templates', () => {
   const slugs = Object.keys(BOTTLE_TEMPLATES);
 
   it('covers exactly the two hero bottles', () => {
-    expect(slugs.sort()).toEqual(['round-clear-1000', 'round-clear-250']);
+    expect([...slugs].sort()).toEqual(['round-clear-1000', 'round-clear-250']);
   });
 
   it('every template slug is a real catalog product', () => {
@@ -38,6 +38,7 @@ describe('bottle templates', () => {
   it('hasBottleTemplate narrows arbitrary strings', () => {
     expect(hasBottleTemplate('round-clear-250')).toBe(true);
     expect(hasBottleTemplate('spray-clear-100')).toBe(false);
+    expect(hasBottleTemplate('constructor')).toBe(false);
     expect(getBottleTemplate('round-clear-1000').viewBox.h).toBeGreaterThan(
       getBottleTemplate('round-clear-250').viewBox.h
     );

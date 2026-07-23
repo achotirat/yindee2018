@@ -43,5 +43,5 @@ export function getBottleTemplate(slug: BottleSlug): BottleTemplate {
 }
 
 export function hasBottleTemplate(slug: string): slug is BottleSlug {
-  return slug in BOTTLE_TEMPLATES;
+  return Object.prototype.hasOwnProperty.call(BOTTLE_TEMPLATES, slug);
 }
