@@ -1,15 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { InquirySchema } from '@/lib/inquiry-schema';
 import { ContactActions } from '@/components/ContactActions';
+import {
+  loadDesignHandoff,
+  clearDesignHandoff,
+  type DesignHandoff,
+} from '@/components/visualizer/design-handoff';
 
 type Status = { state: 'idle' | 'submitting' | 'success' } | { state: 'error'; message: string; fallback: boolean };
 
 export function InquiryForm() {
   const sp = useSearchParams();
   const [status, setStatus] = useState<Status>({ state: 'idle' });
+  const [design, setDesign] = useState<DesignHandoff | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe one-shot read of sessionStorage after mount
+    if (sp.get('design') === '1') setDesign(loadDesignHandoff(window.sessionStorage));
+  }, [sp]);
+
+  function removeDesign() {
+    clearDesignHandoff(window.sessionStorage);
+    setDesign(null);
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -25,10 +41,16 @@ export function InquiryForm() {
       const res = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...parsed.data, company: (raw.company as string) ?? '' }),
+        body: JSON.stringify({
+          ...parsed.data,
+          company: (raw.company as string) ?? '',
+          designSummary: design?.summary ?? '',
+          designImage: design?.image ?? '',
+        }),
       });
       const body = await res.json();
       if (res.ok && body.ok) {
+        clearDesignHandoff(window.sessionStorage);
         setStatus({ state: 'success' });
       } else {
         setStatus({ state: 'error', message: body.error ?? 'เกิดข้อผิดพลาด กรุณาลองใหม่', fallback: Boolean(body.fallback) });
@@ -51,6 +73,21 @@ export function InquiryForm() {
   const inputCls = 'w-full rounded-lg border border-neutral-300 px-3 py-2';
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
+      {design && (
+        <div className="flex items-start gap-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          {design.image && (
+            // eslint-disable-next-line @next/next/no-img-element -- user-generated data-URI preview, not a catalog product photo
+            <img src={design.image} alt="แบบดีไซน์ขวดของคุณ" className="h-24 w-24 rounded-lg border border-amber-200 object-cover" />
+          )}
+          <div className="flex-1 space-y-1">
+            <p className="text-sm font-medium text-amber-900">แนบแบบดีไซน์ขวดของคุณมาด้วย</p>
+            <p className="whitespace-pre-wrap text-xs text-amber-800">{design.summary}</p>
+            <button type="button" onClick={removeDesign} className="text-xs text-amber-700 underline">
+              ลบแบบดีไซน์ออก
+            </button>
+          </div>
+        </div>
+      )}
       <div>
         <label htmlFor="name" className="mb-1 block text-sm font-medium">ชื่อ *</label>
         <input id="name" name="name" className={inputCls} />
