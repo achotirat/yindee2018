@@ -4,6 +4,15 @@ import { getFeaturedProducts, getCategories } from '@/lib/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { ContactActions } from '@/components/ContactActions';
 import { site } from '@/lib/site';
+import { BottleScene } from '@/components/visualizer/BottleScene';
+import { DEFAULT_DESIGN, type DesignState } from '@/components/visualizer/design-state';
+
+const TEASER_DESIGN: DesignState = {
+  ...DEFAULT_DESIGN,
+  brandName: 'แบรนด์ของคุณ',
+  scene: 'cafe',
+  tagline: 'ขวดของคุณ สีของคุณ โลโก้ของคุณ',
+};
 
 export default function HomePage() {
   const featured = getFeaturedProducts();
@@ -21,6 +30,21 @@ export default function HomePage() {
           <Link href="/contact" className="rounded-lg border border-neutral-300 px-6 py-3 font-medium">
             สอบถามราคา
           </Link>
+        </div>
+      </section>
+
+      <section className="grid gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 p-8 sm:grid-cols-2 sm:items-center">
+        <div className="space-y-3">
+          <h2 className="text-2xl font-bold">ออกแบบขวดของคุณเอง</h2>
+          <p className="text-neutral-600">
+            เลือกสีเครื่องดื่ม ใส่โลโก้ของแบรนด์ แล้วดูขวดของคุณเป็นภาพโฆษณา — ส่งแบบให้เราประเมินราคาได้ทันที
+          </p>
+          <Link href="/design" className="inline-block rounded-lg bg-neutral-900 px-6 py-3 font-medium text-white">
+            ลองออกแบบเลย
+          </Link>
+        </div>
+        <div className="mx-auto w-full max-w-[280px] overflow-hidden rounded-xl">
+          <BottleScene design={TEASER_DESIGN} idPrefix="teaser" />
         </div>
       </section>
 

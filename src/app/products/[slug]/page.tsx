@@ -5,6 +5,7 @@ import { Gallery } from '@/components/Gallery';
 import { SpecTable } from '@/components/SpecTable';
 import { ContactActions } from '@/components/ContactActions';
 import { site } from '@/lib/site';
+import { hasBottleTemplate } from '@/components/visualizer/bottle-templates';
 
 export const dynamicParams = false;
 
@@ -58,6 +59,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <Link href={`/contact?product=${encodeURIComponent(p.name)}`} className="rounded-lg bg-neutral-900 px-5 py-2.5 font-medium text-white">
                 สอบถามราคา
               </Link>
+              {hasBottleTemplate(p.slug) && (
+                <Link
+                  href={`/design?bottle=${p.slug}`}
+                  className="rounded-lg border border-neutral-300 px-5 py-2.5 font-medium"
+                >
+                  ออกแบบขวดนี้พร้อมโลโก้ของคุณ
+                </Link>
+              )}
             </div>
             <ContactActions />
           </div>
