@@ -27,7 +27,7 @@ describe('ProductSchema', () => {
     expect(() => ProductSchema.parse({ ...validProduct, images: [] })).toThrow();
   });
   it('rejects a missing name', () => {
-    const { name: _name, ...rest } = validProduct;
+    const rest = Object.fromEntries(Object.entries(validProduct).filter(([k]) => k !== 'name'));
     expect(() => ProductSchema.parse(rest)).toThrow();
   });
   it('rejects unknown fields (catches typos like "Name")', () => {
