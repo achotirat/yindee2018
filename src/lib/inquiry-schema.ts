@@ -1,5 +1,15 @@
 import { z } from 'zod';
 
+export const PNG_DATA_URI_PREFIX = 'data:image/png;base64,';
+export const DESIGN_IMAGE_MAX_CHARS = 1_600_000; // ~1.2 MB decoded, inside Vercel's 4.5 MB body limit
+
+export function sanitizeDesignImage(s: string): string {
+  if (!s.startsWith(PNG_DATA_URI_PREFIX)) return '';
+  if (s.length > DESIGN_IMAGE_MAX_CHARS) return '';
+  const b64 = s.slice(PNG_DATA_URI_PREFIX.length);
+  return /^[A-Za-z0-9+/=]+$/.test(b64) ? s : '';
+}
+
 export const InquirySchema = z
   .object({
     name: z.string().trim().min(1, 'กรุณากรอกชื่อ'),
@@ -9,6 +19,8 @@ export const InquirySchema = z
     product: z.string().trim().max(200).optional().default(''),
     quantity: z.string().trim().max(100).optional().default(''),
     message: z.string().trim().max(2000).optional().default(''),
+    designSummary: z.string().trim().max(1500).optional().default(''),
+    designImage: z.string().optional().default('').transform(sanitizeDesignImage),
   })
   .refine((d) => d.phone !== '' || d.lineId !== '' || d.email !== '', {
     message: 'กรุณาระบุช่องทางติดต่ออย่างน้อย 1 ช่องทาง (เบอร์โทร LINE ID หรืออีเมล)',

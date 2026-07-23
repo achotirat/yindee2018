@@ -60,4 +60,26 @@ describe('POST /api/inquiry', () => {
     expect(res.status).toBe(200);
     expect(sendMock).not.toHaveBeenCalled();
   });
+  it('attaches the design PNG and includes the summary in the body', async () => {
+    const res = await POST(
+      req({
+        ...valid,
+        designSummary: 'ขวด: ขวดกลมใส 250 มล.\nสีเครื่องดื่ม: ชาไทย (#C75B12)',
+        designImage: 'data:image/png;base64,iVBORw0KGgo=',
+      })
+    );
+    expect(res.status).toBe(200);
+    const arg = sendMock.mock.calls[0][0];
+    expect(arg.subject).toContain('(แนบแบบดีไซน์)');
+    expect(arg.text).toContain('ชาไทย (#C75B12)');
+    expect(arg.attachments).toEqual([{ filename: 'bottle-design.png', content: 'iVBORw0KGgo=' }]);
+  });
+
+  it('sends without attachment when designImage is invalid', async () => {
+    const res = await POST(req({ ...valid, designImage: 'data:image/gif;base64,R0lGOD=' }));
+    expect(res.status).toBe(200);
+    const arg = sendMock.mock.calls[0][0];
+    expect(arg.attachments).toBeUndefined();
+    expect(arg.subject).not.toContain('(แนบแบบดีไซน์)');
+  });
 });

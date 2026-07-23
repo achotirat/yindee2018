@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { InquirySchema } from '@/lib/inquiry-schema';
+import { InquirySchema, sanitizeDesignImage, PNG_DATA_URI_PREFIX, DESIGN_IMAGE_MAX_CHARS } from '@/lib/inquiry-schema';
 
 describe('InquirySchema', () => {
   it('accepts name + phone only', () => {
@@ -20,5 +20,37 @@ describe('InquirySchema', () => {
   });
   it('rejects an invalid email', () => {
     expect(InquirySchema.safeParse({ name: 'ก', email: 'not-an-email' }).success).toBe(false);
+  });
+  it('accepts an inquiry with design fields and passes them through', () => {
+    const r = InquirySchema.safeParse({
+      name: 'สมชาย',
+      phone: '0812345678',
+      designSummary: 'ขวด: ขวดกลมใส 250 มล.',
+      designImage: `${PNG_DATA_URI_PREFIX}iVBORw0KGgo=`,
+    });
+    expect(r.success).toBe(true);
+    if (r.success) {
+      expect(r.data.designSummary).toBe('ขวด: ขวดกลมใส 250 มล.');
+      expect(r.data.designImage).toBe(`${PNG_DATA_URI_PREFIX}iVBORw0KGgo=`);
+    }
+  });
+
+  it('silently drops a non-PNG or malformed designImage instead of failing', () => {
+    const r = InquirySchema.safeParse({
+      name: 'สมชาย',
+      phone: '0812345678',
+      designImage: 'data:image/svg+xml;base64,PHN2Zz4=',
+    });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.designImage).toBe('');
+  });
+
+  it('drops an oversized designImage', () => {
+    const big = PNG_DATA_URI_PREFIX + 'A'.repeat(DESIGN_IMAGE_MAX_CHARS);
+    expect(sanitizeDesignImage(big)).toBe('');
+  });
+
+  it('drops base64 payloads with illegal characters', () => {
+    expect(sanitizeDesignImage(`${PNG_DATA_URI_PREFIX}<script>`)).toBe('');
   });
 });

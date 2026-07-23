@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { InquirySchema } from '@/lib/inquiry-schema';
+import { InquirySchema, PNG_DATA_URI_PREFIX } from '@/lib/inquiry-schema';
 import { createRateLimiter } from '@/lib/rate-limit';
 
 const limiter = createRateLimiter(5, 10 * 60_000);
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     const { error } = await resend.emails.send({
       from: process.env.INQUIRY_FROM_EMAIL ?? 'Yindee2018 <onboarding@resend.dev>',
       to: process.env.INQUIRY_TO_EMAIL as string,
-      subject: `[สอบถามราคา] ${d.product || 'ไม่ระบุสินค้า'}${d.quantity ? ` — ${d.quantity}` : ''}`,
+      subject: `[สอบถามราคา] ${d.product || 'ไม่ระบุสินค้า'}${d.quantity ? ` — ${d.quantity}` : ''}${d.designImage ? ' (แนบแบบดีไซน์)' : ''}`,
       text: [
         `ชื่อ: ${d.name}`,
         d.phone && `โทร: ${d.phone}`,
@@ -49,9 +49,13 @@ export async function POST(req: Request) {
         d.product && `สินค้า: ${d.product}`,
         d.quantity && `จำนวน: ${d.quantity}`,
         d.message && `ข้อความ:\n${d.message}`,
+        d.designSummary && `\n— แบบดีไซน์จากระบบออกแบบขวด —\n${d.designSummary}`,
       ]
         .filter(Boolean)
         .join('\n'),
+      ...(d.designImage
+        ? { attachments: [{ filename: 'bottle-design.png', content: d.designImage.slice(PNG_DATA_URI_PREFIX.length) }] }
+        : {}),
     });
     if (error) throw new Error(error.message);
     return NextResponse.json({ ok: true });
