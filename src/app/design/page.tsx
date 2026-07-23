@@ -18,7 +18,14 @@ export default function DesignPage() {
           พอใจแล้วส่งแบบมาสอบถามราคาได้เลย
         </p>
       </div>
-      <Suspense>
+      <Suspense
+        fallback={
+          <div className="mx-auto w-full max-w-xl space-y-4" role="status" aria-label="กำลังโหลด">
+            <div className="aspect-square w-full animate-pulse rounded-2xl bg-neutral-100" />
+            <p className="text-center text-sm text-neutral-500">กำลังโหลดเครื่องมือออกแบบ…</p>
+          </div>
+        }
+      >
         <DesignEditor />
       </Suspense>
     </div>

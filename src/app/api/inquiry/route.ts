@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   const d = parsed.data;
 
   if (process.env.INQUIRY_DRY_RUN === '1') {
-    console.log('[inquiry:dry-run]', d);
+    console.log('[inquiry:dry-run]', { ...d, designImage: d.designImage ? `<${d.designImage.length} chars>` : '' });
     return NextResponse.json({ ok: true });
   }
 

@@ -18,8 +18,10 @@ export function InquiryForm() {
   const [design, setDesign] = useState<DesignHandoff | null>(null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe one-shot read of sessionStorage after mount
+    /* eslint-disable react-hooks/set-state-in-effect -- hydration-safe one-shot read of sessionStorage after mount */
     if (sp.get('design') === '1') setDesign(loadDesignHandoff(window.sessionStorage));
+    else setDesign(null);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [sp]);
 
   function removeDesign() {

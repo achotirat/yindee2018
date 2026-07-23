@@ -27,7 +27,10 @@ function loadFontCss(): Promise<string> {
   fontCssPromise ??= fetch(FONT_URL)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
     .then((buf) => fontFaceCss(toBase64(buf)))
-    .catch(() => ''); // export still works, headline just falls back to a system font
+    .catch(() => {
+      fontCssPromise = null; // transient failure — retry on next export
+      return ''; // export still works, headline just falls back to a system font
+    });
   return fontCssPromise;
 }
 

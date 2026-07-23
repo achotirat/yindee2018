@@ -53,4 +53,20 @@ describe('InquirySchema', () => {
   it('drops base64 payloads with illegal characters', () => {
     expect(sanitizeDesignImage(`${PNG_DATA_URI_PREFIX}<script>`)).toBe('');
   });
+
+  it('never 400s over a non-string designImage — coerces to empty string', () => {
+    const r = InquirySchema.safeParse({ name: 'สมชาย', phone: '0812345678', designImage: 123 });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.designImage).toBe('');
+  });
+
+  it('never 400s over an overlong designSummary — truncates to 1500 chars', () => {
+    const r = InquirySchema.safeParse({ name: 'สมชาย', phone: '0812345678', designSummary: 'ก'.repeat(1600) });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.designSummary).toHaveLength(1500);
+  });
+
+  it('rejects base64 with padding in the middle', () => {
+    expect(sanitizeDesignImage('data:image/png;base64,A=B=')).toBe('');
+  });
 });

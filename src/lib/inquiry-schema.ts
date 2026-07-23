@@ -7,7 +7,7 @@ export function sanitizeDesignImage(s: string): string {
   if (!s.startsWith(PNG_DATA_URI_PREFIX)) return '';
   if (s.length > DESIGN_IMAGE_MAX_CHARS) return '';
   const b64 = s.slice(PNG_DATA_URI_PREFIX.length);
-  return /^[A-Za-z0-9+/=]+$/.test(b64) ? s : '';
+  return /^[A-Za-z0-9+/]+={0,2}$/.test(b64) ? s : '';
 }
 
 export const InquirySchema = z
@@ -19,8 +19,9 @@ export const InquirySchema = z
     product: z.string().trim().max(200).optional().default(''),
     quantity: z.string().trim().max(100).optional().default(''),
     message: z.string().trim().max(2000).optional().default(''),
-    designSummary: z.string().trim().max(1500).optional().default(''),
-    designImage: z.string().optional().default('').transform(sanitizeDesignImage),
+    // Tolerant by design: the inquiry must never 400 over optional design fields.
+    designSummary: z.unknown().optional().transform((v) => (typeof v === 'string' ? v.trim().slice(0, 1500) : '')),
+    designImage: z.unknown().optional().transform((v) => (typeof v === 'string' ? sanitizeDesignImage(v) : '')),
   })
   .refine((d) => d.phone !== '' || d.lineId !== '' || d.email !== '', {
     message: 'กรุณาระบุช่องทางติดต่ออย่างน้อย 1 ช่องทาง (เบอร์โทร LINE ID หรืออีเมล)',
