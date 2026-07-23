@@ -25,7 +25,12 @@ test('brand owner designs a bottle and sends it with an inquiry', async ({ page 
 
   await page.getByLabel('ชื่อ *').fill('ทดสอบ ดีไซน์');
   await page.getByLabel('เบอร์โทร').fill('0812345678');
+  const inquiryRequest = page.waitForRequest((r) => r.url().includes('/api/inquiry') && r.method() === 'POST');
   await page.getByRole('button', { name: 'ส่งคำถาม' }).click();
+  const req = await inquiryRequest;
+  const body = req.postDataJSON() as { designImage?: string; designSummary?: string };
+  expect(body.designImage?.startsWith('data:image/png;base64,')).toBe(true);
+  expect(body.designSummary).toContain('ชาเขียว');
   await expect(page.getByText('ส่งคำถามเรียบร้อยแล้ว เราจะติดต่อกลับโดยเร็วที่สุด')).toBeVisible();
 });
 

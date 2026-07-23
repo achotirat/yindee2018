@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   DEFAULT_DESIGN,
   BOTTLE_LABELS,
@@ -24,8 +26,11 @@ describe('visualizer data modules', () => {
   });
 
   it('bottle labels match catalog product names exactly', () => {
-    expect(BOTTLE_LABELS['round-clear-250']).toBe('ขวดกลมใส 250 มล.');
-    expect(BOTTLE_LABELS['round-clear-1000']).toBe('ขวดกลมใส 1,000 มล.');
+    for (const slug of ['round-clear-250', 'round-clear-1000'] as const) {
+      const file = path.join(process.cwd(), 'data', 'products', `${slug}.json`);
+      const product = JSON.parse(fs.readFileSync(file, 'utf8')) as { name: string };
+      expect(BOTTLE_LABELS[slug]).toBe(product.name);
+    }
   });
 
   it('liquidColorLabel returns preset name for known color, hex otherwise', () => {
